@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact & Reservations · Foley's Sportsmens Inn</title><meta name="description" content="Contact Foley’s or request a table reservation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="icon" href="images/logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","name":"Foley's Sportsmens Inn","telephone":"+1-248-623-1122",
+"address":{"@type":"PostalAddress","streetAddress":"5864 Dixie Hwy","addressLocality":"Clarkston","addressRegion":"MI","postalCode":"48346"},
+"openingHours":["Mo-Th 11:00-21:00","Fr-Sa 11:00-22:00","Su 12:00-20:00"],"servesCuisine":["American","Bar food"],"sameAs":["https://www.facebook.com/sportsmensgreatnorthern/"]}</script></head><body>
+<div class="topbar"><span>Food & Spirits · Clarkston, Michigan</span><span>Open daily · <a href="tel:+12486231122">(248) 623-1122</a></span></div>
+<header class="hdr"><a class="brand" href="index.html"><img src="images/logo.jpg" alt="Foley's Sportsmens Inn Food & Spirits logo"></a>
+<button class="burger" aria-label="Menu" aria-expanded="false" onclick="this.parentElement.classList.toggle('open')"><span></span><span></span><span></span></button>
+<nav><a href="index.html">Home</a><a href="menu.html">Food & Specials</a><a href="bar.html">Bar & Happy Hour</a><a href="events.html">Entertainment</a><a href="parties.html">Private Events</a><a href="visit.html">Visit</a><a href="contact.html" class=on>Contact & Reservations</a><a class="btn" href="parties.html#inquire">Book an Event</a></nav></header>
+<div class="soon"><b>Online ordering coming soon!</b> For now, call <a href="tel:+12486231122">(248) 623-1122</a> to place your order.</div>
+<main><section class="pagehead" style="background-image:url(images/bar.jpg)"><div><p class="kicker">Get in touch</p><h1>Contact & Reservations</h1></div></section>
+<section class="dark"><div class="wrap split"><div><h2>We'd love to hear from you</h2><p>Send us a message or request a table reservation using the form.</p><p>For same-day reservations, please call <a href="tel:+12486231122">(248) 623-1122</a>.</p><p>Reservation requests are not confirmed until our staff contacts you.</p><p>Planning a private event? <a href="parties.html#inquire">Use our event inquiry form.</a></p></div>
+<form class="inq" id="contactform">
+<input type="hidden" name="_subject" id="subject" value="Foley’s – New Customer Message"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+<label>How can we help?<select name="Inquiry type" id="kind"><option value="Customer message">Send us a message</option><option value="Reservation request">Request a reservation</option></select></label>
+<label>Your name<input name="Name" required autocomplete="name"></label>
+<div class="row"><label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label><label>Email<input name="Email" type="email" required autocomplete="email"></label></div>
+<fieldset id="reservation" hidden disabled style="border:0;padding:0;margin:0"><div class="row"><label>Reservation date<input name="Reservation date" type="date" required></label><label>Preferred time<input name="Preferred time" type="time" required></label></div><label>Number of guests<input name="Number of guests" type="number" min="1" required></label></fieldset>
+<label id="messageLabel">Message<textarea name="Message" rows="4" required></textarea></label>
+<button class="btn big" id="send" type="submit">Send message</button><p class="formmsg" id="contactmsg" role="status"></p></form></div></section>
+<script>
+const f=document.getElementById('contactform'),k=document.getElementById('kind'),res=document.getElementById('reservation'),m=document.getElementById('contactmsg'),b=document.getElementById('send'),msg=f.elements.Message;
+function sync(){const is=k.value==='Reservation request';res.hidden=!is;res.disabled=!is;msg.required=!is;document.getElementById('subject').value=is?'Foley’s – New Reservation Request':'Foley’s – New Customer Message';b.textContent=is?'Request reservation':'Send message';msg.placeholder=is?'Special requests (optional)':'How can we help?';}
+k.addEventListener('change',sync);sync();
+f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;const is=k.value==='Reservation request';b.disabled=true;m.textContent='Sending…';try{const r=await fetch('https://demo-pulse-ten.vercel.app/api/inquiry',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});const j=await r.json();if(r.ok&&String(j.success)==='true'){f.reset();sync();m.textContent=is?'Thank you! Your request was received. Your reservation is not confirmed until our staff contacts you.':'Thank you! Your message was received.';}else throw Error();}catch(e){m.textContent='Sorry, your submission did not go through. Please call (248) 623-1122.';}finally{b.disabled=false;}});
+</script></main>
+<footer class="ftr"><div class="fwrap">
+<div><img class="flogo" src="images/logo.jpg" alt="Foley's Sportsmens Inn"><p>Food, a full bar and every game on, on Dixie Highway in Clarkston.</p></div>
+<div><h4>Find us</h4><p><a href="https://www.google.com/maps/search/?api=1&query=Foley%27s+Sportsmens+Inn+5864+Dixie+Hwy+Clarkston+MI">5864 Dixie Hwy, Clarkston, MI 48346</a><br><a href="tel:+12486231122">(248) 623-1122</a></p></div>
+<div><h4>Hours</h4><p>Monday – Thursday: 11am – 9pm<br>Friday – Saturday: 11am – 10pm<br>Sunday: 12pm – 8pm</p></div>
+<div><h4>Follow</h4><p><a href="https://www.facebook.com/sportsmensgreatnorthern/">Facebook</a></p></div></div></footer></body></html>
